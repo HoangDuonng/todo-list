@@ -1,11 +1,13 @@
 name: CI - Frontend Service
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
     paths:
       - 'todo-fe/**'
+      - '.github/workflows/**'
 
 permissions:
   contents: read

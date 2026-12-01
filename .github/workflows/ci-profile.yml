@@ -1,11 +1,13 @@
 name: CI - Profile Service
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
     paths:
       - 'profile-service/**'
+      - '.github/workflows/**'
 
 permissions:
   contents: read

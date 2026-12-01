@@ -1,11 +1,13 @@
 name: CI - Auth Service
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
     paths:
       - 'auth-service/**'
+      - '.github/workflows/**'
 
 permissions:
   contents: read
