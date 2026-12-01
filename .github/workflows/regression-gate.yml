@@ -19,26 +19,26 @@ jobs:
       - name: Login to OCIR
         uses: docker/login-action@v3
         with:
-          registry: axdl687u3fuw.ap-singapore-1.oci.oraclecloud.com
-          username: ${{ secrets.OCI_USER_OCID }}
+          registry: ap-singapore-1.ocir.io
+          username: axdl687u3fuw/${{ secrets.OCI_USER_OCID }}
           password: ${{ secrets.OCI_AUTH_TOKEN }}
 
       - name: Pull Traffic Replay Engine
         run: |
-          docker pull axdl687u3fuw.ap-singapore-1.oci.oraclecloud.com/todo-dev/traffic-replay:latest
+          docker pull ap-singapore-1.ocir.io/axdl687u3fuw/todo-dev/traffic-replay:latest
 
       - name: Warmup Staging Endpoints
         run: |
           echo "Warming up baseline and candidate endpoints..."
           docker run --rm \
             -v ${{ github.workspace }}:/workspace \
-            axdl687u3fuw.ap-singapore-1.oci.oraclecloud.com/todo-dev/traffic-replay:latest \
+            ap-singapore-1.ocir.io/axdl687u3fuw/todo-dev/traffic-replay:latest \
             run -config /workspace/.github/workflows/scenario-todo-staging.json \
             -target http://baseline.35.240.183.204.sslip.io -concurrency 2 -iterations 4 || true
 
           docker run --rm \
             -v ${{ github.workspace }}:/workspace \
-            axdl687u3fuw.ap-singapore-1.oci.oraclecloud.com/todo-dev/traffic-replay:latest \
+            ap-singapore-1.ocir.io/axdl687u3fuw/todo-dev/traffic-replay:latest \
             run -config /workspace/.github/workflows/scenario-todo-staging.json \
             -target http://candidate.35.240.183.204.sslip.io -concurrency 2 -iterations 4 || true
 
@@ -49,7 +49,7 @@ jobs:
           docker run --rm \
             --user "$(id -u):$(id -g)" \
             -v ${{ github.workspace }}:/workspace \
-            axdl687u3fuw.ap-singapore-1.oci.oraclecloud.com/todo-dev/traffic-replay:latest \
+            ap-singapore-1.ocir.io/axdl687u3fuw/todo-dev/traffic-replay:latest \
             compare \
             -config /workspace/.github/workflows/scenario-todo-staging.json \
             -baseline http://baseline.35.240.183.204.sslip.io \
