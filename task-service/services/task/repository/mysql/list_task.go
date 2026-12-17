@@ -29,9 +29,12 @@ func (repo *mysqlRepo) ListTasks(ctx context.Context, filter *entity.Filter, pag
 		db = db.Where("status = ?", *status)
 	}
 
-	// Count total records match conditions
-	if err := db.Select("id").Count(&paging.Total).Error; err != nil {
-		return nil, errors.WithStack(err)
+	// Count only when the client explicitly needs the total: the count scans
+	// every matching row (45k for the loadtest user) while the page reads 20.
+	if filter.WithTotal {
+		if err := db.Select("id").Count(&paging.Total).Error; err != nil {
+			return nil, errors.WithStack(err)
+		}
 	}
 
 	// Query data with paging
