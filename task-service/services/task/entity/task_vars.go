@@ -97,4 +97,8 @@ func (t *TaskDataUpdate) Validate() error {
 type Filter struct {
 	UserId *string `json:"user_id,omitempty" form:"user_id"`
 	Status *string `json:"status,omitempty" form:"status"`
+	// WithTotal is opt-in: counting every matching row on each list request is
+	// the dominant DB cost under load. Clients that really need the exact total
+	// ask for it explicitly; the list itself never depends on it.
+	WithTotal bool `json:"with_total,omitempty" form:"with_total"`
 }
