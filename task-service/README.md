@@ -53,6 +53,14 @@ Protobuf and generated files at [proto folder](./proto):
 └── user.proto
 ```
 
+### Lab-only fault injection
+
+When `FAULT_INJECTION_ENABLED=true`, an authenticated `POST /v1/debug/crash`
+endpoint schedules an unrecovered panic in a background goroutine to exercise
+Kubernetes self-healing (the kubelet restarts the container after the process
+exits). It is disabled by default and must never be enabled outside a controlled
+failure drill.
+
 ## Microservices in this demo
 
 Instead of separating to 3 repos on GitHub, I merged them to a single repo to give more transparent and convenience to build up the demo.

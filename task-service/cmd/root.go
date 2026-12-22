@@ -101,6 +101,13 @@ func SetupRoutes(router *gin.RouterGroup, serviceCtx sctx.ServiceContext) {
 		notes.GET("", noteAPIService.GetNoteHdl())
 		notes.PUT("", noteAPIService.UpsertNoteHdl())
 	}
+
+	// Lab-only fault injection, disabled by default. The route stays behind
+	// auth so it is not an unauthenticated crash switch.
+	if os.Getenv("FAULT_INJECTION_ENABLED") == "true" {
+		debug := router.Group("/debug", requireAuthMdw)
+		debug.POST("/crash", taskAPIService.CrashHdl())
+	}
 }
 
 func Execute() {

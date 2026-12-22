@@ -23,6 +23,7 @@ type TaskService interface {
 	DeleteTaskHdl() func(*gin.Context)
 	DoneTaskHdl() func(*gin.Context)
 	DoingTaskHdl() func(*gin.Context)
+	CrashHdl() func(*gin.Context)
 }
 
 type NoteService interface {
